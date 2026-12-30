@@ -1,3 +1,174 @@
-<p class="guide-link">
-  <a href="gtbank-failed-transfer.html">GTBank Failed Transfer Guide</a>
-</p>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTBank Failed Transfer Guide — ResolveNG</title>
+  <meta name="description" content="Step-by-step escalation guide for failed GTBank transfers, debited accounts, session IDs, and CBN consumer protection channels." />
+  <link rel="canonical" href="https://nathan0174.github.io/resolveng/gtbank-failed-transfer.html" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2436;
+      --border: #27344d;
+      --text: #eef2f8;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 18px 16px 48px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #152033, var(--surface));
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.55rem; line-height: 1.25; }
+    .lead { margin: 0; color: var(--muted); }
+    section {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    ol, ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .notice {
+      border-left: 3px solid var(--warn);
+      background: var(--surface-2);
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    details {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 8px 0 0; color: var(--muted); }
+    .back-link { display: inline-block; margin-top: 8px; font-weight: 600; }
+    footer { color: var(--muted); font-size: 0.88rem; text-align: center; margin-top: 24px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "How to escalate a failed GTBank transfer in Nigeria",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Capture transaction proof",
+            "text": "Save the session ID, NIP reference, debit timestamp, amount, and recipient account details without storing them on external servers."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Confirm settlement status",
+            "text": "Check whether the funds reversed automatically after the standard switching window or remained pending."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Log a formal bank ticket",
+            "text": "Contact GTBank official support channels with your reference numbers and request a ticket ID."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Escalate if unresolved",
+            "text": "If the bank does not resolve the dispute within the expected timeline, prepare a written escalation to the receiving bank or CBN Consumer Protection."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long should I wait before escalating a failed GTBank transfer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many failed interbank debits auto-reverse within 24 hours, though some require a logged support ticket before reversal is completed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ResolveNG store my bank details or receipts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ResolveNG operates with a zero-storage, client-side approach and never uploads your statements or account numbers."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">GTBank Escalation Guide</div>
+      <h1>Failed GTBank Transfer: What to Do &amp; How to Escalate</h1>
+      <p class="lead">Practical steps for debited transfers that did not arrive, using client-side tracking with zero data storage.</p>
+      <a class="back-link" href="./">&larr; Back to ResolveNG Hub</a>
+    </header>
+
+    <section>
+      <h2>Step-by-Step Resolution Checklist</h2>
+      <ol>
+        <li><strong>Preserve reference data:</strong> Screenshot or copy the Session ID / NIP reference, exact timestamp, debited amount, and beneficiary bank.</li>
+        <li><strong>Verify with the beneficiary:</strong> Confirm with the recipient (or check the receiving wallet/bank) that no shadow credit arrived.</li>
+        <li><strong>Open a GTBank dispute ticket:</strong> Submit your reference details through GTBank's official support channels and record the case/ticket number.</li>
+        <li><strong>Track SLA &amp; escalate:</strong> Keep a dated log of responses. If unresolved past the stated window, escalate with your ticket ID and bank statement extract to CBN Consumer Protection channels.</li>
+      </ol>
+      <div class="notice">
+        Privacy note: Never paste BVN, PINs, passwords, or OTPs into support forms or third-party dispute tools.
+      </div>
+    </section>
+
+    <section>
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>What if GTBank debited me but the recipient says nothing arrived?</summary>
+        <p>Keep the session ID handy and log a failed-transfer reversal request. Interbank reversals can take up to one business day or longer depending on switch settlement.</p>
+      </details>
+      <details>
+        <summary>Should I send a second transfer while waiting?</summary>
+        <p>Avoid duplicate transfers unless you can confirm the first leg failed permanently without debit settlement, or you risk double-funding the recipient.</p>
+      </details>
+    </section>
+
+    <footer>
+      ResolveNG &middot; Privacy-first Nigerian fintech dispute reference
+    </footer>
+  </div>
+</body>
+</html>
