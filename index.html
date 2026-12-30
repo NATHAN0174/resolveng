@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResolveNG — Nigeria Fintech Dispute & Escalation Hub</title>
+  <meta name="description" content="Resolve failed transfers, stop unauthorized debits, generate complaint scripts, and find CBN & FCCPC escalation paths in Nigeria." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2436;
+      --border: #27344d;
+      --text: #eef2f8;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 16px; }
+    header {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #152033, var(--surface));
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .muted { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    .privacy-bar {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: #bbf7d0;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #061018;
+      border-color: var(--accent);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 600px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 210px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button.btn {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent-2); color: #05130a; border-color: var(--accent-2); }
+    .rule-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.88rem;
+    }
+    .dir-item {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--muted);
+      margin-left: 6px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-2);
+      color: #05130a;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      display: none;
+      z-index: 50;
+    }
+    footer {
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">ResolveNG MVP • Client-Side Only</span>
+      <h1>Nigeria Fintech Dispute & Escalation Hub</h1>
+      <p class="muted">Generate structured complaint letters, check escalation timelines, and route disputes to your bank, CBN, or FCCPC.</p>
+      <div class="privacy-bar">
+        <strong>Privacy first:</strong> Nothing you type leaves your phone. Never enter PINs, passwords, CVVs, or full card numbers.
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="transfer">1. Failed Transfer</button>
+      <button class="tab-btn" data-tab="debit">2. Stop Debit</button>
+      <button class="tab-btn" data-tab="directory">3. Support & Regulators</button>
+    </div>
+
+    <section id="panel-form" class="card">
+      <div class="grid-2">
+        <div>
+          <label for="institution">Institution</label>
+          <select id="institution"></select>
+        </div>
+        <div>
+          <label id="subtype-label" for="subtype">Issue Type</label>
+          <select id="subtype"></select>
+        </div>
+        <div>
+          <label for="fullName">Your Full Name</label>
+          <input id="fullName" placeholder="e.g. Tunde Adeyemi" />
+        </div>
+        <div>
+          <label for="accountRef">Account / Wallet ID (masked OK)</label>
+          <input id="accountRef" placeholder="e.g. 012345****" />
+        </div>
+        <div>
+          <label for="amount">Amount (₦)</label>
+          <input id="amount" placeholder="e.g. 45,000" />
+        </div>
+        <div>
+          <label id="ref-label" for="txRef">Session ID / Reference</label>
+          <input id="txRef" placeholder="e.g. 000013261230..." />
+        </div>
+        <div>
+          <label for="txDate">Date of Transaction</label>
+          <input id="txDate" type="date" />
+        </div>
+        <div>
+          <label for="priorTicket">Prior Ticket / Ref (if escalating)</label>
+          <input id="priorTicket" placeholder="Optional" />
+        </div>
+      </div>
+
+      <div id="rule-box" class="rule-box"></div>
+
+      <div style="margin-top: 12px;">
+        <label for="scriptOutput">Generated Complaint Script (Do NOT include PIN/OTP)</label>
+        <textarea id="scriptOutput"></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="copyBtn">Copy Message</button>
+        <a class="btn" id="emailBtn" href="#" style="text-decoration:none; display:inline-flex; align-items:center;">Open Email App</a>
+        <button class="btn" id="escalateToggle">Toggle CBN / FCCPC Escalation Draft</button>
+      </div>
+    </section>
+
+    <section id="panel-directory" class="card" style="display:none;">
+      <label for="searchDir">Search banks, fintechs, or regulators</label>
+      <input id="searchDir" placeholder="e.g. GTBank, Kuda, Moniepoint, CBN, FCCPC" style="margin-bottom:12px;" />
+      <div id="dirList"></div>
+    </section>
+
+    <footer>
+      <strong>Disclaimer:</strong> ResolveNG is an independent informational guide and script builder—not a bank, fintech, law firm, or regulator. Verify institution mailboxes before sending; always keep proof of first engagement before escalating to CBN or FCCPC.
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">Copied to clipboard</div>
+
+  <script>
+    const INSTITUTIONS = [
+      {
+        id: "gtbank",
+        name: "GTBank",
+        type: "Bank",
+        regulator: "CBN",
+        email: "gtbankmailsupport@gtbank.com",
+        phone: "+234 700 4826 66328 / +234 201 908 0000",
+        verified: "Dec 2026"
+      },
+      {
+        id: "kuda",
+        name: "Kuda Bank",
+        type: "Microfinance Bank",
+        regulator: "CBN",
+        email: "help@kuda.com",
+        phone: "0700022555832",
+        verified: "Dec 2026"
+      },
+      {
+        id: "moniepoint",
+        name: "Moniepoint",
+        type: "Fintech / MFB",
+        regulator: "CBN",
+        email: "info@moniepoint.com",
+        phone: "0201 888 9990",
+        verified: "Dec 2026"
+      },
+      {
+        id: "opay",
+        name: "OPay",
+        type: "Fintech / OPS",
+        regulator: "CBN",
+        email: "TBD — verify in-app/official site",
+        phone: "Verify in-app",
+        verified: "Unverified"
+      },
+      {
+        id: "palmpay",
+        name: "PalmPay",
+        type: "Fintech / OPS",
+        regulator: "CBN",
+        email: "TBD — verify in-app/official site",
+        phone: "Verify in-app",
+        verified: "Unverified"
+      },
+      {
+        id: "cbn",
+        name: "CBN Consumer Protection (CPD)",
+        type: "Regulator",
+        regulator: "CBN",
+        email: "cpd@cbn.gov.ng",
+        phone: "See cbn.gov.ng",
+        verified: "Dec 2026"
+      },
+      {
+        id: "fccpc",
+        name: "FCCPC",
+        type: "Regulator",
+        regulator: "FCCPC",
+        email: "contact@fccpc.gov.ng",
+        phone: "0805 600 2020 / 0805 600 3030",
+        verified: "Dec 2026"
+      }
+    ];
+
+    const SUBTYPES = {
+      transfer: [
+        "Failed Instant Transfer (Debited, No Value)",
+        "Delayed Reversal Beyond Expected Window",
+        "POS / ATM Dispense Error"
+      ],
+      debit: [
+        "Unauthorized Card / Account Debit",
+        "Loan App Auto-Debit / Mandate Revocation",
+        "Disputed Excess Fee / Maintenance Charge"
+      ]
+    };
+
+    let activeTab = "transfer";
+    let showRegulatorDraft = false;
+
+    const el = (id) => document.getElementById(id);
+
+    function init() {
+      el("institution").innerHTML = INSTITUTIONS
+        .filter(i => i.type !== "Regulator")
+        .map(i => `<option value="${i.id}">${i.name} (${i.type})</option>`)
+        .join("");
+
+      renderSubtypes();
+      renderDirectory("");
+      bindEvents();
+      updateOutput();
+    }
+
+    function renderSubtypes() {
+      const list = SUBTYPES[activeTab] || SUBTYPES.transfer;
+      el("subtype").innerHTML = list.map(s => `<option>${s}</option>`).join("");
+      el("subtype-label").textContent = activeTab === "transfer" ? "Transfer Issue" : "Debit / Charge Issue";
+      el("ref-label").textContent = activeTab === "transfer" ? "Session ID / Reference" : "Mandate / Debit Ref (if any)";
+    }
+
+    function getSelectedInstitution() {
+      return INSTITUTIONS.find(i => i.id === el("institution").value) || INSTITUTIONS[0];
+    }
+
+    function updateOutput() {
+      const inst = getSelectedInstitution();
+      const name = el("fullName").value.trim() || "[Your Name]";
+      const acct = el("accountRef").value.trim() || "[Account/Wallet ID]";
+      const amt = el("amount").value.trim() || "[Amount]";
+      const ref = el("txRef").value.trim() || "[Reference/Session ID]";
+      const date = el("txDate").value || "[Date]";
+      const subtype = el("subtype").value;
+      const ticket = el("priorTicket").value.trim();
+
+      el("rule-box").innerHTML = activeTab === "transfer"
+        ? `<strong>Escalation note:</strong> Lodge with ${inst.name} first and save your ticket ID. Under CBN Consumer Protection guidance, standard bank complaints generally carry a 2-week window before escalating to <code>cpd@cbn.gov.ng</code>.`
+        : `<strong>Escalation note:</strong> Request an immediate card freeze or mandate stop in writing, and keep proof of engagement. Excess charges/loans have a 30-day CBN window; FCCPC requires prior provider engagement before escalation.`;
+
+      const targetEmail = showRegulatorDraft
+        ? (inst.regulator === "FCCPC" ? "contact@fccpc.gov.ng" : "cpd@cbn.gov.ng")
+        : (inst.email.includes("@") ? inst.email : "");
+
+      const subject = showRegulatorDraft
+        ? `Escalation: Unresolved ${subtype} — ${inst.name} (Ref: ${ref})`
+        : `Formal Complaint: ${subtype} — ${amt} (Ref: ${ref})`;
+
+      const body = showRegulatorDraft
+        ? [
+            `To: ${inst.regulator === "FCCPC" ? "Federal Competition and Consumer Protection Commission (FCCPC)" : "Consumer Protection Department, Central Bank of Nigeria"}`,
+            `Subject: ${subject}`,
+            ``,
+            `Dear Sir/Madam,`,
+            `I am escalating an unresolved complaint against ${inst.name} regarding "${subtype}".`,
+            `Complainant: ${name} | Account/Wallet: ${acct} | Amount: ₦${amt} | Date: ${date} | Ref: ${ref}`,
+            `Prior Engagement / Ticket: ${ticket || "Attached (provide prior ticket ID/screenshot)"}.`,
+            `Please advise on next steps for resolution. (No PIN, OTP, or password included.)`,
+            `Regards, ${name}`
+          ].join("\n")
+        : [
+            `To: ${inst.name} Support`,
+            `Subject: ${subject}`,
+            ``,
+            `Hello ${inst.name} Team,`,
+            `I am reporting a ${subtype.toLowerCase()} on my account/wallet (${acct}).`,
+            `- Amount: ₦${amt}`,
+            `- Date: ${date}`,
+            `- Transaction / Session Ref: ${ref}`,
+            ticket ? `- Previous Ticket Ref: ${ticket}` : ``,
+            `Please confirm receipt, log a tracking ID, and resolve/reverse this item promptly.`,
+            `(Note: No PIN, OTP, CVV, or password is included.)`,
+            `Regards, ${name}`
+          ].filter(Boolean).join("\n");
+
+      el("scriptOutput").value = body;
+      el("emailBtn").href = targetEmail
+        ? `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+        : "#";
+      el("emailBtn").textContent = targetEmail ? `Email ${targetEmail}` : "Verify Email in Tab 3";
+    }
+
+    function renderDirectory(query) {
+      const q = query.trim().toLowerCase();
+      const filtered = INSTITUTIONS.filter(i =>
+        !q || i.name.toLowerCase().includes(q) || i.type.toLowerCase().includes(q) || i.email.toLowerCase().includes(q)
+      );
+      el("dirList").innerHTML = filtered.map(i => `
+        <div class="dir-item">
+          <strong>${i.name}</strong><span class="tag">${i.type}</span><span class="tag">Verified: ${i.verified}</span>
+          <div class="muted" style="margin-top:6px;">Email: <code>${i.email}</code></div>
+          <div class="muted">Phone: ${i.phone}</div>
+        </div>
+      `).join("") || `<p class="muted">No matching entry.</p>`;
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeTab = btn.dataset.tab;
+          showRegulatorDraft = false;
+          const isDir = activeTab === "directory";
+          el("panel-form").style.display = isDir ? "none" : "block";
+          el("panel-directory").style.display = isDir ? "block" : "none";
+          if (!isDir) {
+            renderSubtypes();
+            updateOutput();
+          }
+        });
+      });
+
+      ["institution", "subtype", "fullName", "accountRef", "amount", "txRef", "txDate", "priorTicket"]
+        .forEach(id => el(id).addEventListener("input", updateOutput));
+
+      el("escalateToggle").addEventListener("click", () => {
+        showRegulatorDraft = !showRegulatorDraft;
+        updateOutput();
+      });
+
+      el("copyBtn").addEventListener("click", async () => {
+        await navigator.clipboard?.writeText(el("scriptOutput").value);
+        const toast = el("toast");
+        toast.style.display = "block";
+        setTimeout(() => { toast.style.display = "none"; }, 1600);
+      });
+
+      el("searchDir").addEventListener("input", (e) => renderDirectory(e.target.value));
+    }
+
+    init();
+  </script>
+</body>
+</html>
